@@ -1,0 +1,249 @@
+{
+ "schema_version": "1.0",
+ "id": "QA-007",
+ "project_id": "tbs-designers-studio-redesign-concept",
+ "generated_at": "2026-11-27T21:00:00+05:30",
+ "auditor": {
+  "agent": "website-qa-auditor",
+  "mode": "fallback_prompt",
+  "independent_of_implementer": true,
+  "tools_available": [
+   "Bash",
+   "Read",
+   "Playwright Chromium (headless)"
+  ],
+  "limitations": [
+   "Tool restrictions not enforced; read-only rule self-applied",
+   "Chromium only",
+   "Contrast not measured by tool",
+   "Full-page captures may show lazy-load placeholders"
+  ]
+ },
+ "execution_model": "auditor_with_guarded_bash",
+ "candidate": {
+  "kind": "git_commit",
+  "expected": "0811f2e2082aab55c28150a4d947bedeb8d3118f",
+  "observed": "0811f2e2082aab55c28150a4d947bedeb8d3118f",
+  "branch": null,
+  "dirty": false,
+  "match": true,
+  "environment_type": "local",
+  "environment_url": "http://localhost:8091/",
+  "test_data_id": null
+ },
+ "scope": {
+  "trigger": "release_candidate",
+  "description": "Two-page static concept site before client showing",
+  "requirements": [
+   "REQ-001",
+   "REQ-002",
+   "REQ-003",
+   "REQ-004",
+   "REQ-005",
+   "REQ-006",
+   "REQ-007",
+   "REQ-008",
+   "REQ-009"
+  ],
+  "acceptance_criteria": [
+   {
+    "requirement": "REQ-001",
+    "criterion": "First-screen comprehension",
+    "result": "PASS",
+    "evidence": [
+     "/tmp/qa-audit-7/"
+    ]
+   },
+   {
+    "requirement": "REQ-002",
+    "criterion": "Responsive",
+    "result": "PASS",
+    "evidence": [
+     "/tmp/qa-audit-7/"
+    ]
+   },
+   {
+    "requirement": "REQ-003",
+    "criterion": "Navigation",
+    "result": "PASS",
+    "evidence": [
+     "/tmp/qa-audit-7/"
+    ]
+   },
+   {
+    "requirement": "REQ-004",
+    "criterion": "Demo form",
+    "result": "PASS",
+    "evidence": [
+     "/tmp/qa-audit-7/"
+    ]
+   },
+   {
+    "requirement": "REQ-005",
+    "criterion": "Lightbox",
+    "result": "PASS",
+    "evidence": [
+     "/tmp/qa-audit-7/"
+    ]
+   },
+   {
+    "requirement": "REQ-006",
+    "criterion": "Accessibility basics",
+    "result": "FAIL",
+    "evidence": [
+     "/tmp/qa-audit-7/"
+    ]
+   },
+   {
+    "requirement": "REQ-007",
+    "criterion": "Content integrity",
+    "result": "PASS",
+    "evidence": [
+     "/tmp/qa-audit-7/"
+    ]
+   },
+   {
+    "requirement": "REQ-008",
+    "criterion": "Concept labelling and noindex",
+    "result": "FAIL",
+    "evidence": [
+     "/tmp/qa-audit-7/"
+    ]
+   },
+   {
+    "requirement": "REQ-009",
+    "criterion": "Visual quality",
+    "result": "PASS",
+    "evidence": [
+     "/tmp/qa-audit-7/"
+    ]
+   }
+  ]
+ },
+ "checks": [
+  {
+   "id": "CHK-013",
+   "category": "accessibility",
+   "description": "Target size >= 24px",
+   "method": "browser_inspection",
+   "command_or_action": "measure interactive elements",
+   "result": "FAIL",
+   "evidence": [
+    "projects/featured-residence/index.html:53"
+   ],
+   "notes": "Breadcrumb links 18px tall"
+  },
+  {
+   "id": "CHK-015",
+   "category": "accessibility",
+   "description": "Text contrast AA",
+   "method": "browser_inspection",
+   "command_or_action": "Not performed",
+   "result": "NOT_RUN",
+   "evidence": [],
+   "notes": "Needs contrast tool"
+  },
+  {
+   "id": "CHK-017",
+   "category": "seo_content",
+   "description": "Concept label and noindex on every page",
+   "method": "source_inspection",
+   "command_or_action": "read 404.html",
+   "result": "FAIL",
+   "evidence": [
+    "404.html"
+   ],
+   "notes": "404 lacked banner and nofollow"
+  },
+  {
+   "id": "CHK-018",
+   "category": "cross_browser",
+   "description": "Non-Chromium browsers",
+   "method": "manual_procedure",
+   "command_or_action": "Not performed",
+   "result": "NOT_RUN",
+   "evidence": [],
+   "notes": "Only Chromium was used; WebKit and Firefox needed for backdrop-filter sticky navs."
+  }
+ ],
+ "counts": {
+  "passed": 0,
+  "failed": 2,
+  "blocked": 0,
+  "not_run": 2,
+  "not_applicable": 0
+ },
+ "findings": [
+  {
+   "id": "FND-001",
+   "title": "404 page has no visible concept banner and weaker robots meta",
+   "severity": "P3",
+   "affected": "/404.html",
+   "preconditions": "Server running",
+   "steps_to_reproduce": [
+    "Open /404.html"
+   ],
+   "expected": "Concept banner and noindex, nofollow",
+   "actual": "No banner; robots noindex only",
+   "evidence": [
+    "404.html"
+   ],
+   "impact": "Labelling inconsistency",
+   "requirement": "REQ-008",
+   "suggested_next_action": "Add banner and nofollow",
+   "basis": "observed"
+  },
+  {
+   "id": "FND-002",
+   "title": "Breadcrumb links 18px tall",
+   "severity": "P3",
+   "affected": "/projects/featured-residence/ .crumb",
+   "preconditions": "Any viewport",
+   "steps_to_reproduce": [
+    "Measure breadcrumb links"
+   ],
+   "expected": ">=24px",
+   "actual": "37x18, 34x18",
+   "evidence": [
+    "projects/featured-residence/index.html:53"
+   ],
+   "impact": "Harder to tap",
+   "requirement": "REQ-006",
+   "suggested_next_action": "Add padding",
+   "basis": "observed"
+  },
+  {
+   "id": "FND-003",
+   "title": "Mobile local nav hides section links",
+   "severity": "P3",
+   "affected": ".lnav at <=640px",
+   "preconditions": "390px",
+   "steps_to_reproduce": [
+    "Open project page at 390px"
+   ],
+   "expected": "Section links reachable",
+   "actual": "Only CTA shown",
+   "evidence": [
+    "assets/styles.css:226"
+   ],
+   "impact": "Cannot jump to sections on mobile",
+   "requirement": "REQ-003",
+   "suggested_next_action": "Show compact link row",
+   "basis": "observed"
+  }
+ ],
+ "coverage_gaps": [
+  "AA contrast not measured",
+  "Chromium only",
+  "Screen readers not tested",
+  "Transcription note: this file records only the failed and NOT_RUN checks from the auditor output; the 15 passing checks (CHK-001..012,014,016,019) are summarised in docs/03-qa-report.md."
+ ],
+ "assumptions": [
+  "generated_at from hand-off"
+ ],
+ "environment_constraints": [
+  "python http.server does not apply _headers"
+ ],
+ "verdict": "PASS_WITH_LIMITATIONS",
+ "verdict_rationale": "Only P3 findings; contrast and other browsers not run."
+}
